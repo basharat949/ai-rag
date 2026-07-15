@@ -9,7 +9,7 @@ from langchain_text_splitters import CharacterTextSplitter
 
 load_dotenv()
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print("Ingesting...")
     loader = TextLoader("/Users/basharat-mac/Ai-Agents/ai-rag/mediumblog1.txt")
     document = loader.load()
@@ -19,12 +19,14 @@ if __name__ == '__main__':
     texts = text_splitter.split_documents(document)
     print(f"created {len(texts)} chunks")
 
-    #embeddings = OpenAIEmbeddings(openai_api_key=os.environ.get("OPENAI_API_KEY"))
-    embeddings =  GoogleGenerativeAIEmbeddings(
-        model="gemini-embedding-001", 
+    # embeddings = OpenAIEmbeddings(openai_api_key=os.environ.get("OPENAI_API_KEY"))
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model="gemini-embedding-001",
         google_api_key=os.getenv("GOOGLE_API_KEY"),
-        output_dimensionality=1536
+        output_dimensionality=1536,
     )
 
     print("ingesting...")
-    PineconeVectorStore.from_documents(texts, embeddings, index_name=os.environ.get("INDEX_NAME"))
+    PineconeVectorStore.from_documents(
+        texts, embeddings, index_name=os.environ.get("INDEX_NAME")
+    )
